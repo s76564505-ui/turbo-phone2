@@ -1,10 +1,10 @@
-// Copy your Firebase Web App config from Firebase Console > Project settings > Your apps.
-// This web config is not a service-account secret. Never put private service-account keys here.
+// Firebase Web App configuration for Turbo Phone.
+// These browser configuration values identify the Firebase project; never add service-account private keys here.
 export const firebaseConfig = {
-  apiKey: "PASTE_API_KEY",
-  authDomain: "PASTE_PROJECT_ID.firebaseapp.com",
-  projectId: "PASTE_PROJECT_ID",
-  storageBucket: "PASTE_PROJECT_ID.appspot.com",
-  messagingSenderId: "PASTE_MESSAGING_SENDER_ID",
-  appId: "PASTE_APP_ID"
+  apiKey: "AIzaSyCuuPfnB59IbiHlrxC6-4MIK2FbvOF-Xyc",
+  authDomain: "turbo-phone2.firebaseapp.com",
+  projectId: "turbo-phone2",
+  storageBucket: "turbo-phone2.firebasestorage.app",
+  messagingSenderId: "428064552373",
+  appId: "1:428064552373:web:f82fd66005d3ff0ee195fc"
 };
