@@ -1,39 +1,37 @@
 # Turbo Phone
 
-A mobile-first single-page e-commerce starter for a phone and accessories store.
+Mobile-first single-page phone and accessories storefront with a customer area and a protected admin dashboard.
 
-## Included
-- Responsive customer storefront, search, category filters, product cards and details
-- Wishlist and cart with quantity controls
-- Email/password sign-up and sign-in using Firebase Authentication
-- User profile editing and profile image upload to Firebase Storage
-- Checkout that skips address fields for digital-only orders
-- Order history and status display
-- Admin dashboard gated by Firebase custom claim `admin: true`
-- Product management, stock overview, recent orders and order status updates
-- Firestore and Storage security rules
+## Customer features
+- Responsive storefront, search, categories, product cards and product details
+- Wishlist and cart quantity controls
+- Firebase email/password sign-up and sign-in
+- Profile name and profile image URL editing
+- Checkout with delivery address for physical items; digital-only orders skip shipping
+- Order history and status tracking
 
-## 1. Configure Firebase
-1. Create a Firebase project at https://console.firebase.google.com/
-2. Add a Web App and copy its config into `firebase-config.js`.
-3. In Authentication > Sign-in method, enable Email/Password.
-4. Create a Cloud Firestore database.
-5. Enable the Storage bucket.
-6. Publish `firestore.rules` in Firestore > Rules.
-7. Publish `storage.rules` in Storage > Rules.
+## Admin features
+- Protected admin sign-in using a Firebase Authentication custom claim
+- Sales/order/product/stock overview
+- Product create/edit/delete and inventory fields
+- Order status updates
+- Category, banner and seller records management
+- Registered customer list
 
-The app uses the Firebase modular browser SDK from Google's CDN. The current setup pattern follows the official Firebase web setup docs: https://firebase.google.com/docs/web/setup
+## Firebase setup
+1. Add a Firebase Web App and configure `firebase-config.js`.
+2. Enable Email/Password in Authentication.
+3. Create Cloud Firestore.
+4. Publish `firestore.rules` from Firebase Console > Firestore Database > Rules.
+5. Firebase Storage is intentionally not required. Product and profile images currently use image URLs so the project can remain on the no-billing setup.
 
-## 2. Secure admin access
-Admin is **not** determined by a public email or a client-side password. An administrator must be granted the Firebase Authentication custom claim `admin: true` from a trusted server environment using the Firebase Admin SDK. See:
-https://firebase.google.com/docs/auth/admin/custom-claims
+## Admin security
+The dashboard and write rules require the Firebase Authentication custom claim `admin: true`. This claim must be assigned from a trusted environment using the Firebase Admin SDK. Do not place a service-account private key in this repository or in browser code. Until the claim is assigned, admin access is denied.
 
-Do not put a service-account JSON/private key in this repository or in browser code. Until the claim is assigned, the Admin page correctly denies dashboard access.
+Official guidance: https://firebase.google.com/docs/auth/admin/custom-claims
 
-## 3. Publish with GitHub Pages
-In repository Settings > Pages, choose Deploy from a branch, select `main` and `/ (root)`, then Save. The site will be served from the repository's GitHub Pages URL.
+## Deploy
+GitHub Actions publishes the static site to GitHub Pages on pushes to `main`. If Pages is not enabled yet, open repository Settings > Pages and select GitHub Actions as the build/deployment source.
 
-## Notes
-- Without Firebase config, the storefront runs in demo mode with sample products; cart and wishlist are stored in this browser only.
-- Live customer accounts, cloud orders, inventory management and image uploads require Firebase setup.
-- This is a starter version. Before accepting real payments, add a trusted payment provider/backend, server-side stock validation, order notifications, and automated tests. Do not collect card details directly in this app.
+## Important
+This is not a payment processor. Orders are stored in Firestore; no card details are collected. Before accepting real payments or fulfilling orders at scale, add server-side stock validation, payment integration, order notifications and operational testing.
